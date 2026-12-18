@@ -1,0 +1,52 @@
++------------------------------------------------------------------------------+
+|                  GIT BACKDATING & ATTRIBUTION CHEAT SHEET                    |
++------------------------------------------------------------------------------+
+|                                                                              |
+|  1. TWO DATES IN EVERY COMMIT                                                |
+|     * Author Date    (GIT_AUTHOR_DATE)    -> Profile Contribution Graph      |
+|     * Committer Date (GIT_COMMITTER_DATE) -> Repo Commit List / History      |
+|                                                                              |
+|  2. TIMESTAMP FORMAT (ISO 8601 + IST OFFSET)                                 |
+|     "2026-12-01T14:30:00+05:30"                                              |
+|      |________| |______| |____|                                              |
+|      YYYY-MM-DD HH:MM:SS Timezone (+05:30 = IST, Z = UTC)                    |
+|                                                                              |
+|  3. AUTHENTICATION VS. ATTRIBUTION                                           |
+|     * Your Token / SSH Key  -> Grants permission to PUSH                     |
+|     * Commit user.email     -> Decides WHO gets credit on GitHub             |
+|                                                                              |
++------------------------------------------------------------------------------+
+|                              WORKING COMMANDS                                |
++------------------------------------------------------------------------------+
+|                                                                              |
+|  [A] NEW BACKDATED COMMIT (BOTH DATES MATCHED)                               |
+|  GIT_AUTHOR_DATE="2026-12-01T14:30:00+05:30" \                               |
+|  GIT_COMMITTER_DATE="2026-12-01T14:30:00+05:30" \                            |
+|  git commit -m "Your commit message"                                         |
+|                                                                              |
+|  [B] FIX DATES ON LAST COMMIT & FORCE PUSH                                   |
+|  GIT_AUTHOR_DATE="2026-12-01T14:30:00+05:30" \                               |
+|  GIT_COMMITTER_DATE="2026-12-01T14:30:00+05:30" \                            |
+|  git commit --amend --no-edit                                                |
+|  git push --force-with-lease origin main                                     |
+|                                                                              |
+|  [C] COMMIT AS ANOTHER PERSON (ONE-TIME OVERRIDE)                            |
+|  git -c user.name="Other Name" \                                             |
+|      -c user.email="other@example.com" \                                     |
+|      commit -m "Edit file"                                                   |
+|                                                                              |
+|  [D] SET AUTHOR FOR CURRENT REPO ONLY (LOCAL CONFIG)                         |
+|  git config user.name "Other Name"                                           |
+|  git config user.email "other@example.com"                                   |
+|                                                                              |
+|  [E] VERIFY DATES & AUTHORS LOCALLY                                          |
+|  git log --pretty=fuller   # Check AuthorDate vs CommitDate                  |
+|  git shortlog -sne         # Check all contributor emails & counts           |
+|                                                                              |
++------------------------------------------------------------------------------+
+|                        WHY PROFILE GRAPHS CAN LAG                            |
++------------------------------------------------------------------------------+
+|  * /graphs/contributors updates fast using verified author emails.           |
+|  * Profile contribution squares & repo sidebars cache separately (up to 24h) |
+|    and only show commits on the default branch within the last 12 months.    |
++------------------------------------------------------------------------------+
